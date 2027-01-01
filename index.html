@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>Luanti Architectural Plan Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              cad: {
+                bg: "#0b0e14",
+                panel: "#121721",
+                surface: "#1a2230",
+                border: "#273245",
+                accent: "#3b82f6",
+                accentHover: "#2563eb",
+                maroon: "#9f1239",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script defer src="./node-catalog.js"></script>
+    <script type="module" src="./dist/app.js"></script>
+  </head>
+  <body class="h-screen w-screen flex flex-col select-none">
+    <div id="appMount"></div>
+  </body>
+</html>

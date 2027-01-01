@@ -1,0 +1,20 @@
+{
+  "name": "luanti-architect",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm run typecheck && esbuild src/main.ts --bundle --format=iife --target=es2022 --outfile=dist/app.js --sourcemap && esbuild src/tools.ts --bundle --format=esm --target=es2022 --outfile=dist/tools-test.js && esbuild src/geometry.ts --bundle --format=esm --target=es2022 --outfile=dist/geometry-test.js && esbuild src/renderer3d.ts --bundle --format=esm --target=es2022 --outfile=dist/renderer3d-test.js",
+    "typecheck": "tsc --noEmit",
+    "start": "node serve.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "vanjs-core": "^1.6.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
